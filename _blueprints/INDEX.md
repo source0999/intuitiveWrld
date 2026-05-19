@@ -67,3 +67,4 @@ Primary app surface: `src/App.tsx`
 - QA: Birth Chart final copy trim
 - Release snapshot: Birth Chart readability and interpretation package
 - Follow-up: Daily Alignment and Moon Phase dashboard feature
+- Follow-up: Demo design visual port

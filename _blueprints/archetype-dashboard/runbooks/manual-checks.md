@@ -156,3 +156,17 @@
 3. Check mobile width near 390px.
 4. Confirm tabs, inputs, and panels do not overlap.
 5. Run `npm run test:e2e` and confirm the mobile Human Design scan test passes.
+
+## Demo Design Port Visual QA
+
+1. Run `npm run build`.
+2. Run `npm run test:e2e` and confirm the responsive design matrix passes.
+3. Confirm the app still uses dashboard tabs and does not add demo routes.
+4. Confirm `PresentationCarousel`, guided overlays, and modal journeys are not present in the main app.
+5. Open Daily Overview and confirm Moon Phase, Daily Alignment, birth data signals, and `dailyDate=2026-05-19` still render from live app logic.
+6. Open Birth Chart and confirm `Start Here`, `Chart Pattern`, `Core Self`, `Inner Drives`, `Life Areas`, `Inner Dynamics`, and `Whole Reading` still use `birthChartSection` URL state.
+7. Open Human Design and confirm `MVP Boundary` remains visible and the tab does not claim final BodyGraph mechanics.
+8. Open Life Path and confirm changing birth date updates the Life Path number.
+9. Check 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px.
+10. Confirm no horizontal overflow, no right-edge layout bleed, no clipped cards, and comfortable visible input/button targets.
+11. Confirm the visual tone is warm cream/stone with deep teal and amber accents, without replacing real calculations with demo static data.

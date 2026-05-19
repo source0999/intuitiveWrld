@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import {
   calculateDailyAlignment,
 } from '../../src/lib/archetype/calculateDailyAlignment'
@@ -14,8 +14,85 @@ const homewoodUrl =
 
 const homewoodAspectsUrl = `${homewoodUrl}&dashboardTab=astrology&birthChartSection=aspects`
 
+const responsiveProfileUrl =
+  '/?birthDate=1990-01-15&birthTime=12%3A30&birthPlace=New%20York%2C%20NY%2C%20USA&birthPlaceLat=40.7128&birthPlaceLng=-74.0060&birthPlaceTimezone=America%2FNew_York'
+
+const responsiveWidths = [360, 375, 390, 414, 430, 768, 1024, 1440]
+
+const responsiveDesignRoutes = [
+  {
+    label: 'Daily Overview',
+    url: `${responsiveProfileUrl}&dailyDate=2026-05-19`,
+    expectedText: 'Waxing Crescent',
+  },
+  {
+    label: 'Birth Chart',
+    url: `${responsiveProfileUrl}&dashboardTab=astrology&birthChartSection=metrics`,
+    expectedText: 'Your Chart Pattern',
+  },
+  {
+    label: 'Human Design',
+    url: `${responsiveProfileUrl}&dashboardTab=human-design`,
+    expectedText: 'MVP Boundary',
+  },
+  {
+    label: 'Life Path',
+    url: `${responsiveProfileUrl}&dashboardTab=life-path`,
+    expectedText: 'Life Path',
+  },
+]
+
 const mexicoUrl =
   '/?birthPlace=Mexico+City%2C+Distrito+Federal%2C+Mexico&birthTime=14%3A30&birthDate=2001-11-12'
+
+async function expectNoHorizontalOverflow(page: Page) {
+  const layoutStatus = await page.evaluate(() => {
+    const rightOverflow = Array.from(document.querySelectorAll('body *'))
+      .filter((element) => {
+        const rect = element.getBoundingClientRect()
+        return rect.width > 0 && rect.right > window.innerWidth + 1
+      })
+      .slice(0, 5)
+      .map((element) => ({
+        className: element.className?.toString?.() || element.tagName,
+        right: Math.round(element.getBoundingClientRect().right),
+        width: Math.round(element.getBoundingClientRect().width),
+      }))
+
+    return {
+      hasHorizontalOverflow:
+        document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      rightOverflow,
+    }
+  })
+
+  expect(layoutStatus).toEqual({
+    hasHorizontalOverflow: false,
+    rightOverflow: [],
+  })
+}
+
+async function expectComfortableVisibleControls(page: Page) {
+  const shortControls = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('button, input'))
+      .filter((element) => {
+        const rect = element.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0 && rect.height < 36
+      })
+      .map((element) => ({
+        tagName: element.tagName,
+        label:
+          element.textContent?.trim() ||
+          element.getAttribute('aria-label') ||
+          element.getAttribute('placeholder') ||
+          '',
+        height: Math.round(element.getBoundingClientRect().height),
+      }))
+      .slice(0, 5),
+  )
+
+  expect(shortControls).toEqual([])
+}
 
 const humanDesignVariationUrls = [
   homewoodUrl,
@@ -594,6 +671,20 @@ test('daily overview moon phase widget does not overflow on mobile', async ({ pa
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
   )
   expect(hasHorizontalOverflow).toBe(false)
+})
+
+test('ported design stays responsive across primary archetype surfaces', async ({ page }) => {
+  for (const width of responsiveWidths) {
+    await page.setViewportSize({ width, height: 950 })
+
+    for (const route of responsiveDesignRoutes) {
+      await page.goto(route.url)
+
+      await expect(page.getByText(route.expectedText).first()).toBeVisible()
+      await expectNoHorizontalOverflow(page)
+      await expectComfortableVisibleControls(page)
+    }
+  }
 })
 
 test('calculates variable astrology placements for different profiles', async ({ page }) => {

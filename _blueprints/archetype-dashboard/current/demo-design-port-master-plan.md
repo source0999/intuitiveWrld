@@ -1,22 +1,29 @@
 ---
 feature: archetype-dashboard
-status: active
+status: complete
 phase: 0
-increment: "1.1"
+increment: "7.1"
 owner: Britton
 source_plan: demo-design-port-master-plan.md
 code_paths:
   - _blueprints/archetype-dashboard/current/demo-design-port-master-plan.md
+  - src/style.css
+  - tests/e2e/archetype-dashboard.spec.ts
+  - _blueprints/INDEX.md
+  - _blueprints/archetype-dashboard/runbooks/manual-checks.md
+  - _blueprints/archetype-dashboard/history/demo-design-port-closeout.md
 manual_checks:
-  - Confirm docs-only diff
-  - Confirm no app source files changed
+  - Confirm scoped CSS/token diff
   - Confirm demo-to-main mapping is explicit
-  - Confirm token extraction is plan-only
+  - Confirm token extraction matches plan
+  - npm run build
+  - npm run test:e2e
+  - Responsive smoke check at 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px
 ---
 
 # Demo Design Port Master Plan
 
-Status: active planning, not built  
+Status: complete  
 Date: 2026-05-19  
 Purpose: bring the updated Google AI Studio demo's warm, premium, mobile-first Intuitive Wrld design language into the real Archetype Dashboard in small, safe increments.
 
@@ -444,6 +451,329 @@ Do not do these in Increment 1.2 without further approval:
 ### 1.1 Conclusion
 
 The token plan can proceed safely as a variable-first CSS foundation. The next implementation increment should touch only `src/style.css`, add the `--iw-*` variables, and migrate a small number of existing repeated values to prove the tokens without broad visual churn.
+
+## Increment 1.2 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Added the initial `--iw-*` design-token foundation to `:root`.
+- Migrated the top-level shell, header, panel, form, input, and birth-place helper styles to consume the new tokens.
+- Added `--iw-tap-target: 44px` and applied it to inputs as a first mobile-first accessibility foundation.
+- Kept all existing class names and component markup.
+- Did not import demo CSS.
+- Did not add Tailwind, Google fonts, motion, routes, dependencies, or demo navigation behavior.
+- Did not port `PresentationCarousel`.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Browser smoke check was attempted with the in-app browser against `127.0.0.1:4173` and `localhost:4173`, but both were blocked by the browser client with `ERR_BLOCKED_BY_CLIENT`. The local dev server was stopped after the attempt.
+
+Rollback:
+
+- Revert the token additions and first token consumers in `src/style.css`.
+- Revert this 1.2 receipt if rolling back the increment.
+
+## Increment 2.1 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Polished the main dashboard shell background with warmer cream, amber, and teal depth.
+- Updated the workspace header grid to feel more premium on desktop while still stacking on mobile.
+- Softened the shared panel surfaces with glass-style background, blur, larger radius, and tokenized shadows.
+- Refined the status panel with a subtle visual marker and tighter uppercase status styling.
+- Converted the dashboard tab bar into a rounded segmented control with 44px tap targets.
+- Added safe-area-aware mobile shell padding.
+- Removed old mobile tab border assumptions that no longer fit the segmented tab treatment.
+- Kept the existing dashboard tab architecture, `dashboardTab` URL behavior, component markup, and routes unchanged.
+- Did not add `TopNav`, route navigation, dependencies, motion, `PresentationCarousel`, guided overlays, or modal journeys.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Direct Playwright responsive smoke check passed at 360px, 390px, 768px, and 1440px.
+- Smoke check found no horizontal overflow at those widths.
+- Tab targets measured 44px tall at the checked widths.
+
+Rollback:
+
+- Revert the shell/header/tab CSS changes in `src/style.css` after the 1.2 token foundation.
+- Revert this 2.1 receipt if rolling back the increment.
+
+## Increment 2.2 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Polished the real Daily Overview surface using the demo's warmer dashboard-card language.
+- Restyled the birth/profile intro copy as a soft glass panel while keeping live birth data copy intact.
+- Restyled the Moon Phase widget with warmer card treatment, stronger moon visual depth, and tokenized type/color usage.
+- Restyled the Daily Alignment preview with amber/terracotta warmth while preserving live `calculateDailyAlignment` output.
+- Restyled signal tiles with softer panels, stronger labels, and mobile-friendly spacing.
+- Added a medium-width breakpoint so the sky lane stacks and signal tiles switch to two columns before the dashboard sidebar makes the content cramped.
+- Preserved `dailyDate`, birth date editing, birth place metadata, Moon Phase calculation, Daily Alignment calculation, and all component markup.
+- Did not use demo static `CURRENT_ALIGNMENTS`, `MOON_DATA`, or `DAILY_OVERVIEW`.
+- Did not add fake future widgets, routes, dependencies, `PresentationCarousel`, guided overlays, or modal journeys.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Direct Playwright responsive smoke check passed at 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px.
+- Smoke check found no horizontal overflow at those widths.
+- The 1024px check confirmed the sky lane stacks instead of squeezing into narrow columns.
+
+Rollback:
+
+- Revert the Daily Overview, Moon Phase, Daily Alignment, signal tile, and medium breakpoint CSS changes in `src/style.css`.
+- Revert this 2.2 receipt if rolling back the increment.
+
+## Increment 3.1 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Polished the Birth Chart outer section navigation as a warm rounded tab strip with 44px tap targets.
+- Restyled the current section share-link area so it reads as a compact utility bar and stacks cleanly on mobile.
+- Polished Birth Chart intro cards, section-use cards, calculation-basis cards, and overview start-grid cards with the new tokenized glass language.
+- Tokenized more Birth Chart outer-structure colors, borders, radii, and spacing.
+- Kept all existing Birth Chart sections, section labels, and reading order intact.
+- Preserved `birthChartSection` URL behavior, section href generation, and Copy link behavior.
+- Did not change `AstrologyTab.tsx`, `calculateAstrology`, placement data, copy, routes, chart logic, or tests.
+- Did not add a chart wheel, demo static placements, `PresentationCarousel`, guided overlays, or modal journeys.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Direct Playwright responsive smoke check passed at 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px using `dashboardTab=astrology&birthChartSection=metrics`.
+- Smoke check found no horizontal overflow at those widths.
+- Smoke check confirmed the active deep-linked section remained `Chart Pattern`.
+- Smoke check confirmed Birth Chart section tab targets stayed at least 44px tall.
+
+Rollback:
+
+- Revert the Birth Chart section nav, share-link, intro-card, section-use, calculation-basis, and start-grid CSS changes in `src/style.css`.
+- Revert this 3.1 receipt if rolling back the increment.
+
+## Increment 3.2 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Polished the Birth Chart card system for Chart Pattern, Core Self, Inner Drives, Life Areas, Inner Dynamics, and Whole Reading.
+- Restyled metric cards, dominant signature cards, pattern meaning cards, placement cards, planet rows, house cards, aspect cards, aspect drive pairs, synthesis cards, detail cards, and prompt cards.
+- Tokenized more Birth Chart card colors, spacing, borders, radii, shadows, and label treatments.
+- Updated metric bars with a subtle teal-to-amber fill.
+- Added a medium-width breakpoint so Birth Chart card grids stack before the dashboard sidebar makes them narrow and overly tall.
+- Preserved all existing Birth Chart content, interpretive depth, labels, calculations, and component markup.
+- Did not edit `AstrologyTab.tsx`, `BirthChartMetrics.tsx`, `BirthChartSynthesis.tsx`, or `calculateAstrology`.
+- Did not add static demo placements, new chart systems, routes, `PresentationCarousel`, guided overlays, or modal journeys.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Direct Playwright responsive smoke check covered Chart Pattern, Core Self, Inner Drives, Life Areas, Inner Dynamics, and Whole Reading at 390px, 1024px, and 1440px.
+- Smoke check found no horizontal overflow in those Birth Chart sections.
+- The 1024px check confirmed Birth Chart grids stack into healthier card widths inside the sidebar layout.
+
+Rollback:
+
+- Revert the Birth Chart card-system CSS changes in `src/style.css`.
+- Revert this 3.2 receipt if rolling back the increment.
+
+## Increment 4.1 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Polished the Human Design scan/layout surfaces while preserving the MVP boundary.
+- Restyled required-state/MVP boundary panels with a clearer warm caution treatment.
+- Restyled center cards, activation cards, gate cards, channel cards, and shared Human Design placement cards through the existing card system.
+- Tokenized Human Design-specific colors, spacing, borders, radii, and label treatments.
+- Added medium-width stacking for activation grids, channel grids, center grids, center cards, and activation cards so Human Design does not squeeze inside the sidebar layout.
+- Preserved Type / Strategy, Authority / Cue, Profile / Lines, gate, center, channel, resolved input, and final-engine boundary content.
+- Did not edit `HumanDesignTab.tsx` or `calculateHumanDesign`.
+- Did not fake final BodyGraph mechanics, replace MVP foundations with demo static data, add routes, add dependencies, add `PresentationCarousel`, guided overlays, or modal journeys.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Direct Playwright responsive smoke check covered Human Design at 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px.
+- Smoke check found no horizontal overflow at those widths.
+- Smoke check confirmed the Human Design MVP Boundary remained visible.
+- Existing Human Design e2e mobile scan and variable-profile tests passed.
+
+Rollback:
+
+- Revert the Human Design required-state, center-card, activation-card, and medium breakpoint CSS changes in `src/style.css`.
+- Revert this 4.1 receipt if rolling back the increment.
+
+## Increment 5.1 Implementation Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `src/style.css`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Polished the Life Path tab with a warmer, premium card treatment.
+- Restyled the Life Path result hero with a soft teal/amber panel, large responsive heading, and subtle number-symbol marker.
+- Restyled the interpretation summary as a dedicated readable card.
+- Restyled Strengths and Practices cards with tokenized surfaces, spacing, labels, and shadows.
+- Token-polished the shared `AccuracyDisclaimer` styling used by Life Path and other archetype surfaces.
+- Preserved the date-only Life Path calculation, birth date input, profile interpretation, and birth-time disclaimer boundary.
+- Did not edit `LifePathTab.tsx`, `calculateLifePath`, or `lifePathProfiles`.
+- Did not add extra numerology systems, static demo content, routes, dependencies, `PresentationCarousel`, guided overlays, or modal journeys.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+- Direct Playwright responsive smoke check covered Life Path at 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px.
+- Smoke check found no horizontal overflow at those widths.
+- Smoke check confirmed the Life Path result rendered and the date input stayed 46px tall.
+- Existing Life Path e2e date-change test passed.
+
+Rollback:
+
+- Revert the Life Path hero, interpretation-copy, Life Path list, and shared accuracy-disclaimer CSS changes in `src/style.css`.
+- Revert this 5.1 receipt if rolling back the increment.
+
+## Increment 6.1 Responsive QA Receipt
+
+Status: completed on `demo-design-port`.
+
+Files touched:
+
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- No app source changes were needed in this increment.
+- Ran a broad responsive scan across the polished app surfaces.
+- Checked Overview, Birth Chart Chart Pattern, Birth Chart Core Self, Birth Chart Life Areas, Birth Chart Inner Dynamics, Birth Chart Whole Reading, Human Design, and Life Path.
+- Checked widths: 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px.
+- Checked for horizontal overflow, right-edge layout bleed, and short visible button/input tap targets.
+
+Verification:
+
+- Responsive scan covered 64 tab/width combinations.
+- Responsive scan found no horizontal overflow.
+- Responsive scan found no right-edge layout bleed.
+- Responsive scan found no visible button/input tap targets below the scan threshold.
+- `npm run build` passed.
+- `npm run test:e2e` passed: 18 tests.
+
+Rollback:
+
+- No app source rollback is needed for this QA-only increment.
+- Revert this 6.1 receipt if rolling back the documentation update.
+
+## Increment 6.2 E2E/Responsive Test Hardening Receipt
+
+Status: implemented on `demo-design-port`.
+
+Files touched:
+
+- `tests/e2e/archetype-dashboard.spec.ts`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Added shared e2e helpers for horizontal overflow/right-edge bleed checks and visible button/input tap-target checks.
+- Added `ported design stays responsive across primary archetype surfaces`.
+- The new test covers Daily Overview, Birth Chart, Human Design, and Life Path.
+- The new test checks widths: 360px, 375px, 390px, 414px, 430px, 768px, 1024px, and 1440px.
+- The new test also keeps fixed `dailyDate=2026-05-19` coverage in the responsive matrix.
+- The new test keeps `birthChartSection=metrics` deep-link coverage in the responsive matrix.
+- Kept checks behavior/layout-focused rather than pixel-perfect.
+- Did not change app source behavior, routes, dependencies, or Playwright config.
+
+Verification:
+
+- `npm run build` passed.
+- `npm run test:e2e` passed: 19 tests.
+- Existing `dailyDate`, `birthChartSection`, Birth Chart mobile overflow, Human Design mobile scan, and Life Path date-change tests still passed.
+
+Rollback:
+
+- Revert the new responsive helper functions and `ported design stays responsive across primary archetype surfaces` test from `tests/e2e/archetype-dashboard.spec.ts`.
+- Revert this 6.2 receipt if rolling back the documentation update.
+
+## Increment 7.1 Documentation Closeout Receipt
+
+Status: completed on `demo-design-port`.
+
+Files touched:
+
+- `_blueprints/INDEX.md`
+- `_blueprints/archetype-dashboard/runbooks/manual-checks.md`
+- `_blueprints/archetype-dashboard/history/demo-design-port-closeout.md`
+- `_blueprints/archetype-dashboard/current/demo-design-port-master-plan.md`
+
+What changed:
+
+- Added the demo design port to the blueprint index.
+- Added a runbook section for Demo Design Port visual QA.
+- Added a closeout receipt documenting the actual shipped scope, preserved boundaries, verification, and later optional work.
+- Marked this master plan complete.
+- Confirmed `PresentationCarousel`, guided overlays, modal journeys, new routes, dependency changes, external APIs, and deployment changes stayed out of scope.
+
+Verification:
+
+- Closeout documentation matches the implemented scope.
+- `npm run build` passed.
+- `npm run test:e2e` passed: 19 tests.
+
+Rollback:
+
+- Revert the index entry, runbook section, closeout receipt, and this 7.1 receipt if rolling back documentation closeout.
 
 ## Phase 0: Plan And Diff Audit
 
