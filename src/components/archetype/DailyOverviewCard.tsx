@@ -33,11 +33,22 @@ function DailyOverviewCard({
   const displayName = birthData.name || 'This profile'
   const lifePathBreakdown = getLifePathBreakdown(birthData.date)
   const dailyAlignment = useMemo(() => calculateDailyAlignment(dailyDate), [dailyDate])
+  const dailyDateLabel = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(dailyDate)
 
   return (
     <div className="daily-overview-card">
       <div className="daily-overview-copy">
-        <p className="overview-kicker">{readinessLabel}</p>
+        <div className="daily-overview-copy-header">
+          <div>
+            <p className="overview-kicker">{readinessLabel}</p>
+            <h3>{displayName}</h3>
+          </div>
+          <span className="daily-date-pill">{dailyDateLabel}</span>
+        </div>
         <p>
           {displayName} begins with a single source of birth data. Today&apos;s dashboard is set up
           to synthesize the chart systems without turning them into noise.

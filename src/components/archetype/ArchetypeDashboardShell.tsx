@@ -69,17 +69,36 @@ function ArchetypeDashboardShell({
   return (
     <main className="dashboard-shell">
       <section className="workspace-header" aria-labelledby="app-title">
-        <div>
+        <div className="workspace-title-block">
+          <div className="brand-pill" aria-label="Archetypal intelligence workspace">
+            <span className="brand-mark" aria-hidden="true">
+              IW
+            </span>
+            <span>Archetypal Intelligence</span>
+          </div>
           <p className="eyebrow">Archetype Dashboard</p>
-          <h1 id="app-title">Intuitive Wrld</h1>
+          <h1 id="app-title">
+            Intuitive <span>Wrld</span>
+          </h1>
           <p className="lede">
-            A quiet command center for birth data, daily synthesis, chart language, Human Design,
+            A warm command center for birth data, daily synthesis, chart language, Human Design,
             and life path work.
           </p>
         </div>
-        <div className="status-panel" aria-label="Project status">
-          <span>Phase 2.1</span>
-          <strong>Dashboard shell active</strong>
+
+        <div className="status-panel" aria-label="Dashboard status">
+          <span>Live workspace</span>
+          <strong>Synced to your birth data</strong>
+          <dl className="status-list" aria-label="Live dashboard checks">
+            <div>
+              <dt>Calculations</dt>
+              <dd>Live</dd>
+            </div>
+            <div>
+              <dt>URL state</dt>
+              <dd>Active</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
