@@ -18,45 +18,45 @@ type DailyAlignmentInterpretationInput = {
 }
 
 const bodyThemes = {
-  Sun: 'identity, vitality, and conscious direction',
-  Moon: 'emotion, memory, instinct, and inner safety',
-  Mercury: 'thought, language, decisions, and perception',
-  Venus: 'values, connection, affection, and receptivity',
-  Mars: 'action, boundaries, desire, and direct movement',
+  Sun: 'identity, energy, and conscious direction',
+  Moon: 'emotional needs, habits, and self-protection',
+  Mercury: 'thinking, language, decisions, and perspective',
+  Venus: 'values, relationships, care, and receptivity',
+  Mars: 'action, boundaries, desire, and direct effort',
   Jupiter: 'growth, trust, perspective, and meaning',
   Saturn: 'structure, responsibility, limits, and maturity',
 } as const satisfies Record<DailyTransitBody, string>
 
 const aspectLanguage = {
   Conjunction: {
-    theme: 'Merged Signal',
-    action: 'name the combined energy before letting it run the day',
+    theme: 'Combined Focus',
+    action: 'separate the two needs, then choose one next step that respects both',
     tone:
-      'Today may highlight two drives moving through the same doorway. That can feel concentrated, useful, or loud depending on how consciously it is handled.',
+      'Today is a useful prompt for noticing two drives that may be working as one. Treat the overlap as information, not an identity.',
   },
   Opposition: {
-    theme: 'Living Polarity',
-    action: 'hold both sides long enough to choose a mature middle path',
+    theme: 'Healthy Tension',
+    action: 'name what each side is protecting before choosing the next responsible move',
     tone:
-      'Today may highlight a mirror: two valid needs asking not to be reduced into an either/or story.',
+      'Today is a useful prompt for noticing tension between two valid needs. The growth move is to stay with both long enough to respond with maturity.',
   },
   Square: {
-    theme: 'Creative Friction',
+    theme: 'Skill Practice',
     action: 'treat pressure as a place to practice one concrete skill',
     tone:
-      'Today may highlight friction that becomes useful when it is slowed down and handled directly.',
+      'Today is a useful prompt for turning pressure into practice. Slow the problem down until it becomes one skill you can actually build.',
   },
   Trine: {
-    theme: 'Natural Flow',
-    action: 'use the ease on purpose instead of letting it stay passive',
+    theme: 'Useful Ease',
+    action: 'use what feels easier to build one thing that matters',
     tone:
-      'Today may highlight an easier current of support. The invitation is to participate, not drift.',
+      'Today is a useful prompt for noticing what already has momentum. Use the ease on purpose so it becomes progress, not passive comfort.',
   },
   Sextile: {
-    theme: 'Available Bridge',
-    action: 'take one small step that lets the supportive pattern become real',
+    theme: 'Practical Opening',
+    action: 'take one small values-aligned action and watch what you learn',
     tone:
-      'Today may highlight a quiet bridge between two parts of life. It works best when you meet it with action.',
+      'Today is a useful prompt for connecting two parts of life that can support each other. It becomes practical through action and feedback.',
   },
 } as const satisfies Record<
   DailyTransitAspect['aspect'],
@@ -64,9 +64,9 @@ const aspectLanguage = {
 >
 
 const moonToneByDirection = {
-  waxing: 'Build gently and let the next step be smaller than the whole vision.',
-  waning: 'Release what has already taught you what it came to teach.',
-  turning: 'Pause at the threshold before deciding what the next movement asks from you.',
+  waxing: 'Good day to make progress through a small, visible step.',
+  waning: 'Good day to simplify and keep what is still useful.',
+  turning: 'Good day to pause, review, and choose the next responsible move.',
 } as const satisfies Record<MoonPhaseCalculation['direction'], string>
 
 function formatBodyPair([firstBody, secondBody]: DailyTransitAspect['bodies']) {
@@ -104,12 +104,12 @@ function buildAspectInterpretation({
   const bodyPair = formatBodyPair(strongestAspect.bodies)
   const bodyPairMeaning = getBodyPairMeaning(strongestAspect.bodies)
   const placementContext = getPlacementContext(transits, strongestAspect)
-  const placementPhrase = placementContext ? ` ${placementContext} gives this a current sky signature.` : ''
+  const placementPhrase = placementContext ? ` In today's chart, this is shown by ${placementContext}.` : ''
 
   return {
     strongestTheme: `${aspectCopy.theme}: ${bodyPair} ${strongestAspect.aspect}`,
-    energyTone: `${aspectCopy.tone} The pattern links ${bodyPairMeaning}.${placementPhrase} The ${moonPhase.phaseName} adds this cue: ${moonToneByDirection[moonPhase.direction]}`,
-    agencyCue: `Notice the pattern, then choose your response: ${aspectCopy.action}. ${moonPhase.selfActualizationCue}`,
+    energyTone: `${aspectCopy.tone} It connects ${bodyPairMeaning}.${placementPhrase} ${moonPhase.phaseName} context: ${moonToneByDirection[moonPhase.direction]}`,
+    agencyCue: `Practice today: ${aspectCopy.action}. ${moonPhase.selfActualizationCue}`,
   }
 }
 
@@ -117,9 +117,9 @@ function buildMoonOnlyInterpretation(
   moonPhase: MoonPhaseCalculation,
 ): DailyAlignmentInterpretation {
   return {
-    strongestTheme: `Moon Phase Context: ${moonPhase.phaseName}`,
-    energyTone: `Today's clearest signal is the ${moonPhase.phaseName}. ${moonPhase.summary} ${moonToneByDirection[moonPhase.direction]}`,
-    agencyCue: `Notice the pattern, then choose your response: ${moonPhase.selfActualizationCue}`,
+    strongestTheme: `Moon Phase Practice: ${moonPhase.phaseName}`,
+    energyTone: `Today's clearest learning prompt is the ${moonPhase.phaseName}. ${moonPhase.summary} ${moonToneByDirection[moonPhase.direction]}`,
+    agencyCue: `Practice today: ${moonPhase.selfActualizationCue}`,
   }
 }
 

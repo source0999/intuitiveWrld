@@ -549,7 +549,7 @@ test('moon phase utility returns deterministic calculated fields for fixed dates
   expect(fullMoon.phaseName).toBe('Full Moon')
   expect(fullMoon.direction).toBe('turning')
   expect(fullMoon.illuminationPercent).toBeGreaterThanOrEqual(99)
-  expect(fullMoon.summary).toContain('illuminated')
+  expect(fullMoon.summary).toContain('visible')
   expect(fullMoon.selfActualizationCue).toContain('Name what is true')
 
   expect(newMoon.phaseName).toBe('New Moon')
@@ -578,8 +578,8 @@ test('daily alignment utility returns grounded deterministic interpretation', ()
   ])
   expect(dailyAlignment.strongestAspects.length).toBeLessThanOrEqual(3)
   expect(dailyAlignment.moonPhase.phaseName).toBeTruthy()
-  expect(combinedCopy).toContain('may highlight')
-  expect(combinedCopy).toContain('choose your response')
+  expect(combinedCopy).toContain('useful prompt')
+  expect(combinedCopy).toContain('Practice today')
   expect(combinedCopy).not.toMatch(/will happen|must|fate/i)
 })
 
@@ -588,11 +588,11 @@ test('loads blank dashboard without prefilled chart content', async ({ page }) =
 
   await expect(page.getByRole('heading', { name: 'Intuitive Wrld' })).toBeVisible()
   await expect(page.getByText('Current Moon Phase')).toBeVisible()
-  await expect(page.getByText('Daily Alignment')).toBeVisible()
-  await expect(page.getByRole('heading', { name: "Today's Tone" })).toBeVisible()
-  await expect(page.locator('.daily-alignment-preview')).toContainText('Main Alignment')
-  await expect(page.locator('.daily-alignment-preview')).toContainText('Your Choice Point')
-  await expect(page.locator('.daily-alignment-preview')).toContainText('choose your response')
+  await expect(page.getByText('Daily Practice')).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Today's Growth Cue" })).toBeVisible()
+  await expect(page.locator('.daily-alignment-preview')).toContainText('Learning Focus')
+  await expect(page.locator('.daily-alignment-preview')).toContainText('Practice Today')
+  await expect(page.locator('.daily-alignment-preview')).toContainText('Practice today')
   await expect(page.locator('.moon-phase-visual')).toHaveAttribute(
     'aria-label',
     /New Moon|Waxing Crescent|First Quarter|Waxing Gibbous|Full Moon|Waning Gibbous|Third Quarter|Waning Crescent/,
@@ -611,9 +611,7 @@ test('daily overview moon phase widget renders with and without birth data', asy
     /\d+% illuminated/,
   )
   await expect(page.locator('.moon-phase-facts')).toContainText(/Waxing|Waning|Turning point/)
-  await expect(page.locator('.daily-alignment-preview')).toContainText(
-    'Current sky context, not a personal prediction.',
-  )
+  await expect(page.locator('.daily-alignment-preview')).toContainText('self-actualization prompt')
 
   await page.goto(homewoodUrl)
   await expect(page.getByRole('tab', { name: 'Daily Overview' })).toHaveAttribute(
@@ -622,8 +620,8 @@ test('daily overview moon phase widget renders with and without birth data', asy
   )
   await expect(page.getByText('Current Moon Phase')).toBeVisible()
   await expect(page.locator('.moon-phase-facts')).toContainText(/\d+% illuminated/)
-  await expect(page.getByText('Daily Alignment')).toBeVisible()
-  await expect(page.locator('.daily-alignment-preview')).toContainText('Your Choice Point')
+  await expect(page.getByText('Daily Practice')).toBeVisible()
+  await expect(page.locator('.daily-alignment-preview')).toContainText('Practice Today')
   await expect(page.getByText('Birth profile ready')).toBeVisible()
 })
 
@@ -637,10 +635,10 @@ test('daily overview uses dailyDate URL override for stable sky context', async 
   await expect(page.getByText('Current Moon Phase')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Waxing Crescent' })).toBeVisible()
   await expect(page.locator('.moon-phase-facts')).toContainText('12% illuminated')
-  await expect(page.getByText('Daily Alignment')).toBeVisible()
+  await expect(page.getByText('Daily Practice')).toBeVisible()
   await expect(page.locator('.daily-alignment-preview')).toContainText('Waxing Crescent')
   await expect(page.locator('.daily-alignment-preview')).toContainText('12% illuminated')
-  await expect(page.locator('.daily-alignment-preview')).toContainText('choose your response')
+  await expect(page.locator('.daily-alignment-preview')).toContainText('Practice today')
 
   await page.reload()
 

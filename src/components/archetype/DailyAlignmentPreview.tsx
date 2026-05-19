@@ -10,14 +10,14 @@ function DailyAlignmentPreview({ dailyAlignment }: DailyAlignmentPreviewProps) {
   return (
     <section className="daily-alignment-preview" aria-labelledby="daily-alignment-title">
       <div className="daily-alignment-heading">
-        <p className="overview-kicker">Daily Alignment</p>
-        <h3 id="daily-alignment-title">Today&apos;s Tone</h3>
-        <span>Current sky context, not a personal prediction.</span>
+        <p className="overview-kicker">Daily Practice</p>
+        <h3 id="daily-alignment-title">Today&apos;s Growth Cue</h3>
+        <span>Current sky context translated into a self-actualization prompt.</span>
       </div>
 
       <div className="daily-alignment-copy">
         <article>
-          <p>Main Alignment</p>
+          <p>Learning Focus</p>
           <strong>{dailyAlignment.strongestTheme}</strong>
         </article>
         <article>
@@ -29,7 +29,7 @@ function DailyAlignmentPreview({ dailyAlignment }: DailyAlignmentPreviewProps) {
       <p>{dailyAlignment.energyTone}</p>
 
       <div className="choice-point">
-        <p>Your Choice Point</p>
+        <p>Practice Today</p>
         <strong>{dailyAlignment.agencyCue}</strong>
       </div>
     </section>

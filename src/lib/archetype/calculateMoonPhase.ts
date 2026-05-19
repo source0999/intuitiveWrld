@@ -35,25 +35,25 @@ const phaseNames = [
 ] as const satisfies readonly MoonPhaseName[]
 
 const summaries = {
-  'New Moon': 'A quieter reset point for noticing what wants to begin.',
-  'Waxing Crescent': 'Early momentum is forming, but it still needs care and patience.',
-  'First Quarter': 'Choice and action become clearer when intention meets real conditions.',
-  'Waxing Gibbous': 'Refinement matters now; adjust the plan before asking it to carry more.',
-  'Full Moon': 'Something is illuminated enough to be witnessed with honesty.',
-  'Waning Gibbous': 'Integration is the work; share, sort, and learn from what surfaced.',
-  'Third Quarter': 'Release what no longer supports the direction you are choosing.',
-  'Waning Crescent': 'Rest, simplify, and make room before the next beginning.',
+  'New Moon': 'A low-light reset point; useful for choosing a simple starting place.',
+  'Waxing Crescent': 'Early progress favors patience, repetition, and one doable step.',
+  'First Quarter': 'Choice becomes clearer when an intention meets real conditions.',
+  'Waxing Gibbous': 'Refinement matters now; improve the plan before adding more.',
+  'Full Moon': 'Something is visible enough to name honestly and work with directly.',
+  'Waning Gibbous': 'Integration is the work: sort what happened and keep what is useful.',
+  'Third Quarter': 'This phase supports review, adjustment, and letting go of stale effort.',
+  'Waning Crescent': 'Rest, simplify, and make room before the next round of effort.',
 } as const satisfies Record<MoonPhaseName, string>
 
 const selfActualizationCues = {
-  'New Moon': 'Choose one clean intention and keep it small enough to honor.',
-  'Waxing Crescent': 'Take one practical step that proves your intention is real.',
+  'New Moon': 'Choose one intention you can support with action, not pressure.',
+  'Waxing Crescent': 'Take one practical step and use the result as feedback.',
   'First Quarter': 'Meet friction directly, then choose the next useful action.',
   'Waxing Gibbous': 'Improve one detail instead of trying to perfect the whole path.',
-  'Full Moon': 'Name what is true without handing it control of your choices.',
-  'Waning Gibbous': 'Turn insight into language, repair, or a grounded next practice.',
-  'Third Quarter': 'Let one outdated expectation loosen its grip.',
-  'Waning Crescent': 'Protect quiet time and notice what your system is ready to release.',
+  'Full Moon': 'Name what is true, then decide what response would be mature.',
+  'Waning Gibbous': 'Turn insight into a clearer conversation, repair, or practice.',
+  'Third Quarter': 'Drop one outdated expectation so attention can return to what matters.',
+  'Waning Crescent': 'Protect quiet time and notice what is no longer worth carrying.',
 } as const satisfies Record<MoonPhaseName, string>
 
 function normalizeDegrees(value: number) {
