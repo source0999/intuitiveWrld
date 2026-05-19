@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intuitive Wrld</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const params = new URLSearchParams(window.location.search)
+      if (params.has('name') || params.has('birthName')) {
+        params.delete('name')
+        params.delete('birthName')
+        const nextSearch = params.toString() ? `?${params}` : ''
+        window.history.replaceState({}, '', `${window.location.pathname}${nextSearch}${window.location.hash}`)
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

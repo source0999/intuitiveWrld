@@ -1,0 +1,77 @@
+import type { BirthData } from '../../lib/archetype/birthData'
+import { getLifePathBreakdown } from '../../lib/archetype/calculateLifePath'
+import AccuracyDisclaimer from './AccuracyDisclaimer'
+import BirthDateInput from './BirthDateInput'
+
+type DailyOverviewCardProps = {
+  birthData: BirthData
+  lifePath: number | null
+  onBirthDateChange: (date: string) => void
+}
+
+function getReadinessLabel(birthData: BirthData) {
+  const completedFields = [birthData.date, birthData.time, birthData.placeDetails].filter(Boolean)
+    .length
+
+  if (completedFields === 3) return 'Birth profile ready'
+  if (completedFields > 0) return 'Birth profile forming'
+  return 'Birth profile pending'
+}
+
+function DailyOverviewCard({ birthData, lifePath, onBirthDateChange }: DailyOverviewCardProps) {
+  const readinessLabel = getReadinessLabel(birthData)
+  const displayName = birthData.name || 'This profile'
+  const lifePathBreakdown = getLifePathBreakdown(birthData.date)
+
+  return (
+    <div className="daily-overview-card">
+      <div className="daily-overview-copy">
+        <p className="overview-kicker">{readinessLabel}</p>
+        <p>
+          {displayName} begins with a single source of birth data. Today&apos;s dashboard is set up
+          to synthesize the chart systems without turning them into noise.
+        </p>
+      </div>
+
+      <AccuracyDisclaimer system="overview" hasBirthTime={Boolean(birthData.time)} />
+
+      <dl className="signal-grid" aria-label="Daily overview signals">
+        <div>
+          <dt>Life Path</dt>
+          <dd>
+            {lifePath ?? 'Waiting'}
+            {lifePathBreakdown && <span className="signal-note">{lifePathBreakdown}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt>Birth Date</dt>
+          <dd>
+            <label className="compact-date-field">
+              <span className="sr-only">Birth date</span>
+              <BirthDateInput
+                value={birthData.date}
+                onChange={onBirthDateChange}
+                ariaLabel="Birth date for Life Path"
+              />
+            </label>
+          </dd>
+        </div>
+        <div>
+          <dt>Birth Time</dt>
+          <dd>{birthData.time || 'Optional'}</dd>
+        </div>
+        <div>
+          <dt>Birth Place</dt>
+          <dd>
+            {birthData.place || 'Optional'}
+            {birthData.placeDetails && (
+              <span className="signal-note">{birthData.placeDetails.timezone}</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  )
+}
+
+export default DailyOverviewCard
