@@ -1,10 +1,15 @@
+import { useMemo } from 'react'
 import type { BirthData } from '../../lib/archetype/birthData'
+import { calculateDailyAlignment } from '../../lib/archetype/calculateDailyAlignment'
 import { getLifePathBreakdown } from '../../lib/archetype/calculateLifePath'
 import AccuracyDisclaimer from './AccuracyDisclaimer'
 import BirthDateInput from './BirthDateInput'
+import DailyAlignmentPreview from './DailyAlignmentPreview'
+import MoonPhaseWidget from './MoonPhaseWidget'
 
 type DailyOverviewCardProps = {
   birthData: BirthData
+  dailyDate: Date
   lifePath: number | null
   onBirthDateChange: (date: string) => void
 }
@@ -18,10 +23,16 @@ function getReadinessLabel(birthData: BirthData) {
   return 'Birth profile pending'
 }
 
-function DailyOverviewCard({ birthData, lifePath, onBirthDateChange }: DailyOverviewCardProps) {
+function DailyOverviewCard({
+  birthData,
+  dailyDate,
+  lifePath,
+  onBirthDateChange,
+}: DailyOverviewCardProps) {
   const readinessLabel = getReadinessLabel(birthData)
   const displayName = birthData.name || 'This profile'
   const lifePathBreakdown = getLifePathBreakdown(birthData.date)
+  const dailyAlignment = useMemo(() => calculateDailyAlignment(dailyDate), [dailyDate])
 
   return (
     <div className="daily-overview-card">
@@ -34,6 +45,11 @@ function DailyOverviewCard({ birthData, lifePath, onBirthDateChange }: DailyOver
       </div>
 
       <AccuracyDisclaimer system="overview" hasBirthTime={Boolean(birthData.time)} />
+
+      <div className="daily-overview-sky">
+        <MoonPhaseWidget moonPhase={dailyAlignment.moonPhase} />
+        <DailyAlignmentPreview dailyAlignment={dailyAlignment} />
+      </div>
 
       <dl className="signal-grid" aria-label="Daily overview signals">
         <div>

@@ -54,3 +54,16 @@ Primary app surface: `src/App.tsx`
 - Follow-up: Birth Chart information and basic metrics overhaul
 - Follow-up: Birth Chart readability and expanded synthesis refine
 - Follow-up: Birth Chart overview quick navigation polish
+- Follow-up: Shareable dashboard and Birth Chart section links
+- QA: Birth Chart tropical geocentric 20-route matrix
+- Follow-up: Astrology accuracy labels and source notes
+- Follow-up: Birth Chart plain-language reading polish
+- Follow-up: Whole Reading self-actualization depth pass
+- Follow-up: Chart Pattern interpretation depth polish
+- Follow-up: Core Self and Inner Drives interpretation depth polish
+- Follow-up: Life Areas interpretation depth polish
+- Follow-up: Inner Dynamics interpretation depth polish
+- Follow-up: Whole Birth Chart scan guide polish
+- QA: Birth Chart final copy trim
+- Release snapshot: Birth Chart readability and interpretation package
+- Follow-up: Daily Alignment and Moon Phase dashboard feature

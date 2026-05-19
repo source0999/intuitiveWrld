@@ -8,79 +8,70 @@ function BirthChartSynthesis({ synthesis }: BirthChartSynthesisProps) {
   return (
     <section className="chart-section chart-synthesis" aria-labelledby="chart-synthesis-heading">
       <div className="section-heading">
-        <p className="overview-kicker">Integrated Reading</p>
-        <h3 id="chart-synthesis-heading">Whole-Chart Synthesis</h3>
+        <p className="overview-kicker">Whole Reading</p>
+        <h3 id="chart-synthesis-heading">Whole Chart Reading</h3>
       </div>
 
-      <article className="synthesis-card">
+      <article className="synthesis-card synthesis-overview">
         <div>
-          <p>One Sentence Chart Thesis</p>
+          <p>Your Chart Thesis</p>
           <h4>{synthesis.headline}</h4>
           <span>{synthesis.chartThesis}</span>
         </div>
 
-        <dl className="interpretation-list synthesis-list">
-          <div>
-            <dt>Integrated overview</dt>
-            <dd>{synthesis.overview}</dd>
-          </div>
-          <div>
-            <dt>Dominant Pattern</dt>
-            <dd>{synthesis.dominantPattern}</dd>
-          </div>
-          <div>
-            <dt>How You Process Life</dt>
-            <dd>{synthesis.howYouProcessLife}</dd>
-          </div>
-        </dl>
+        <div className="synthesis-overview-copy">
+          <p>Full Chart Overview</p>
+          {synthesis.profoundOverview.map((paragraph) => (
+            <span key={paragraph}>{paragraph}</span>
+          ))}
+        </div>
       </article>
 
       <div className="synthesis-detail-grid">
         <article>
-          <p>Strongest Gifts</p>
-          <span>{synthesis.strongestGifts}</span>
+          <p>The Main Pattern</p>
+          <span>{synthesis.mainPattern}</span>
         </article>
         <article>
-          <p>Likely Overuse Pattern</p>
+          <p>Self-Actualization Path</p>
+          <span>{synthesis.selfActualizationPath}</span>
+        </article>
+        <article>
+          <p>The Gift</p>
+          <span>{synthesis.naturalGift}</span>
+        </article>
+        <article>
+          <p>The Trap</p>
           <span>{synthesis.overusePattern}</span>
+        </article>
+        <article>
+          <p>Inner Tension</p>
+          <span>{synthesis.innerTension}</span>
         </article>
         <article>
           <p>Relationship Mirror</p>
           <span>{synthesis.relationshipMirror}</span>
         </article>
         <article>
-          <p>Calling or Direction Signal</p>
-          <span>{synthesis.callingSignal}</span>
+          <p>A Grounding Cue</p>
+          <span>{synthesis.groundingCue}</span>
         </article>
         <article>
-          <p>Emotional Regulation Cue</p>
-          <span>{synthesis.emotionalRegulationCue}</span>
-        </article>
-        <article>
-          <p>Growth Edge</p>
-          <span>{synthesis.growthEdge}</span>
+          <p>A Grounded Practice</p>
+          <span>{synthesis.practice}</span>
         </article>
       </div>
 
       <article className="synthesis-card synthesis-integration">
         <div>
-          <p>Integration Path</p>
-          <h4>Practice the pattern without becoming trapped inside it.</h4>
+          <p>Final Integration</p>
+          <h4>Let the pattern become a life, not a label.</h4>
         </div>
-        <dl className="interpretation-list synthesis-list">
-          <div>
-            <dt>Integration Path</dt>
-            <dd>{synthesis.integrationPath}</dd>
-          </div>
-          <div>
-            <dt>Practices</dt>
-            <dd>{synthesis.integrationPractice}</dd>
-          </div>
-        </dl>
+        <span>{synthesis.finalIntegration}</span>
       </article>
 
       <article className="synthesis-prompts">
-        <p>Reflection Prompts</p>
+        <p>Reflection Questions</p>
         <ol>
           {synthesis.reflectionPrompts.map((prompt) => (
             <li key={prompt}>{prompt}</li>

@@ -8,9 +8,11 @@ import HumanDesignTab from './components/archetype/HumanDesignTab'
 import LifePathTab from './components/archetype/LifePathTab'
 import { calculateLifePath } from './lib/archetype/calculateLifePath'
 import { useBirthData } from './lib/archetype/useBirthData'
+import { useDailyDate } from './lib/archetype/useDailyDate'
 
 function App() {
   const [birthData, setBirthData] = useBirthData()
+  const dailyDate = useDailyDate()
 
   useEffect(() => {
     if (window.location.hash === '#home') {
@@ -29,6 +31,7 @@ function App() {
         render: () => (
           <DailyOverviewCard
             birthData={birthData}
+            dailyDate={dailyDate}
             lifePath={lifePath}
             onBirthDateChange={(date) => setBirthData({ ...birthData, date })}
           />
@@ -62,7 +65,7 @@ function App() {
         ),
       },
     ],
-    [birthData, lifePath, setBirthData],
+    [birthData, dailyDate, lifePath, setBirthData],
   )
 
   return (

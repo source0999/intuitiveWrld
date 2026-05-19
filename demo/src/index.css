@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-bg: #f4f0e8;
+  --color-brand-primary: #1d5964; /* deep teal */
+  --color-brand-secondary: #d97706; /* amber/terracotta */
+  --color-brand-accent: #e5e0d4; /* darker cream */
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-stone-800 font-sans selection:bg-brand-primary/20 antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-stone-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 rounded-[2.5rem] p-6 shadow-xl shadow-stone-200/50 transition-all duration-500 overflow-hidden;
+  }
+
+  .glass-nav {
+    @apply bg-brand-bg/80 backdrop-blur-lg border-b border-white/40 sticky top-0 z-50;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-sm font-semibold text-stone-500 hover:text-brand-primary transition-all duration-300 relative rounded-full hover:bg-white/40;
+  }
+
+  .nav-link.active {
+    @apply text-brand-primary bg-white/60 shadow-sm border border-white/80;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3.5 bg-brand-primary hover:bg-brand-primary/95 text-white rounded-2xl font-bold transition-all shadow-lg shadow-brand-primary/20 text-xs uppercase tracking-[0.2em] active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3.5 bg-white/60 hover:bg-white/90 text-brand-primary border border-brand-primary/10 rounded-2xl font-bold transition-all text-xs uppercase tracking-[0.2em] shadow-sm;
+  }
+
+  .premium-blur {
+    @apply absolute blur-[120px] opacity-20 pointer-events-none;
+  }
+}
+

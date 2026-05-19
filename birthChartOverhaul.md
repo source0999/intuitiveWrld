@@ -1629,3 +1629,329 @@ Make the Overview reading-order cards functional so the first screen helps users
 
 - `npm run build`
 - `npm run test:e2e`
+
+---
+
+## Phase 10: Shareable Dashboard And Birth Chart Section Links
+
+Status date: May 19, 2026  
+Scope: Dashboard tab state and Birth Chart internal tab state
+
+### Goal
+
+Make GitHub Pages links able to open directly to a specific dashboard tab and Birth Chart internal section while preserving the existing birth data query string.
+
+### Implemented direction
+
+- Added `dashboardTab` URL state for the outer dashboard tabs.
+- Added `birthChartSection` URL state for internal Birth Chart sections.
+- Preserved all existing birth data URL parameters when switching dashboard tabs or Birth Chart sections.
+- Added regression coverage for a direct Birth Chart Aspects link and section switching.
+- Added a visible `Section link` affordance inside the Birth Chart tab so users can copy/open the current internal section link from the page.
+- Added a `Copy link` button with an accessible status message beside the visible section link.
+- Changed dashboard tab and Birth Chart section navigation to push browser history entries so Back/Forward can move through visited tabs and sections.
+- Corrected planetary placement longitude calculations to use geocentric ecliptic positions for astrology; this fixes the Homewood test profile Moon from Sagittarius to Scorpio.
+- Added a 20-route Playwright matrix that locks tropical/geocentric signs for Sun, Moon, Ascendant, House 1, Mercury, Venus, Mars, Jupiter, and Saturn across similar and widely varied birth profiles.
+
+### Example
+
+`?dashboardTab=astrology&birthChartSection=aspects`
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Direct browser check on GitHub Pages or local dev server with a timed/place chart URL.
+
+---
+
+## Phase 11: Astrology Accuracy Labels And Source Notes
+
+Status date: May 19, 2026  
+Scope: Birth Chart tab only
+
+### Goal
+
+Make the Birth Chart's calculation basis explicit so users can tell which astrology framework is being used and why another system may produce different signs.
+
+### Implemented direction
+
+- Added an Overview card named `Astrology Calculation Basis`.
+- Labeled the zodiac as Tropical / Western.
+- Labeled positions as geocentric ecliptic longitudes.
+- Labeled houses as Whole Sign houses when exact birth time and resolved place are available.
+- Stated that Astronomy Engine calculations run locally and no external astrology API is used.
+- Added a note that sidereal or Vedic systems can produce different signs and house emphases.
+- Preserved Birth Chart-only scope and did not change Human Design or Life Path.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that Overview shows the basis/source card and Core still labels the tropical geocentric calculation basis.
+
+---
+
+## Phase 9: Plain-Language Reading Polish
+
+Status date: May 19, 2026  
+Scope: Birth Chart tab only
+
+### Goal
+
+Make the Birth Chart page feel easier to understand for a first-time reader without weakening calculation honesty or removing depth.
+
+### Implemented direction
+
+- Kept internal Birth Chart URL keys stable while changing visible tab labels to `Start Here`, `Chart Pattern`, `Core Self`, `Inner Drives`, `Life Areas`, `Inner Dynamics`, and `Whole Reading`.
+- Rewrote section intros so each section explains what the user is looking at, why it matters, and how to use it.
+- Renamed the chart pattern surface from technical metric language to plain labels such as `Your Chart Pattern`, `Element Pattern`, `How Your Energy Moves`, `Outward and Inward Flow`, and `Relationship Patterns`.
+- Moved technical calculation language into a secondary note while leading with plain wording about the Western tropical zodiac and Earth-centered sky positions.
+- Renamed `Whole-Chart Synthesis` to `Whole Chart Reading`.
+- Reworked deterministic whole-reading copy so it reads as an integrated person-pattern: main pattern, natural gifts, overuse pattern, relationship mirror, growth path, grounding cue, practice, final takeaway, and reflection questions.
+- Preserved the tropical/geocentric accuracy work and the Homewood Moon in Scorpio regression.
+- Preserved Birth Chart-only scope and did not change Human Design or Life Path.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that the plain-language tabs render, the technical note is secondary, Whole Reading feels like the destination, and mobile width has no horizontal overflow.
+
+---
+
+## Phase 12: Whole Reading Self-Actualization Depth Pass
+
+Status date: May 19, 2026  
+Scope: Birth Chart tab only
+
+### Goal
+
+Make the Whole Reading feel like a profound, grounded overview of how the chart blends together, while avoiding fatalistic, manifestation, or vague new-age language.
+
+### Knowledge frame
+
+- Maslow: self-actualization as becoming what one is capable of becoming.
+- Jungian individuation: wholeness through integration rather than worship of the dominant trait.
+- Self-Determination Theory: autonomy, competence, and relatedness as grounded growth needs.
+- Narrative identity: separate parts become useful when they form a coherent life story.
+- Psychological flexibility: insight should become values-based action.
+
+### Implemented direction
+
+- Rebuilt deterministic Whole Reading fields around a deeper structure: chart thesis, full chart overview, main pattern, self-actualization path, gift, trap, inner tension, relationship mirror, grounding cue, grounded practice, final integration, and reflection questions.
+- Rewrote the thesis so it describes a developmental chart pattern rather than only naming dominant element and modality.
+- Made the overview blend element, modality, polarity, aspect tone, and house availability into a coherent person-pattern.
+- Added anti-new-age guardrails in visible copy: no destiny claims, no spiritual ranking, no manifestation language, and no claims that relationships prove fate.
+- Tuned internal Birth Chart section intros so the whole page frames astrology as symbolic self-knowledge, not prediction.
+- Preserved Birth Chart-only scope, stable `birthChartSection` URL values, tropical/geocentric accuracy work, and missing-time honesty.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that Whole Reading feels like the strongest destination section and mobile width has no horizontal overflow.
+
+---
+
+## Phase 13: Chart Pattern Interpretation Depth Polish
+
+Status date: May 19, 2026  
+Scope: Birth Chart Chart Pattern section only
+
+### Goal
+
+Make the Chart Pattern page useful as an interpretive guide instead of a set of vague dominant labels and percentage bars.
+
+### Implemented direction
+
+- Expanded all element notes so Fire, Earth, Air, and Water explain what the pattern means, why it matters, and how to use high or low emphasis.
+- Expanded all movement notes so Cardinal, Fixed, and Mutable explain how energy begins, stabilizes, or adapts.
+- Expanded both polarity notes so outward and inward flow describe how the chart processes life.
+- Expanded all major aspect notes so conjunction, opposition, square, trine, and sextile explain the relationship pattern and growth practice.
+- Expanded all twelve sign notes used by planet and placement summaries.
+- Added dominant pattern meaning cards for element, movement, flow, and relationship pattern.
+- Rewrote dominant signature notes so `Dominant Element: Air` and equivalent states explain practical importance instead of only naming temperament.
+- Preserved calculation logic and Birth Chart-only scope.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that Chart Pattern explains dominant Air, pattern bars, movement, polarity, and relationship patterns in plain language.
+
+---
+
+## Phase 14: Core Self and Inner Drives Interpretation Depth Polish
+
+Status date: May 19, 2026  
+Scope: Birth Chart Core Self and Inner Drives sections
+
+### Goal
+
+Make Sun, Moon, Ascendant, Mercury, Venus, Mars, Jupiter, and Saturn cards feel less templated and more useful by making each interpretation aware of the body being read.
+
+### Implemented direction
+
+- Added body-specific interpretation frames for Sun, Moon, Ascendant, Mercury, Venus, Mars, Jupiter, and Saturn.
+- Reworked placement copy so the sign modifies the body function instead of every card using the same generic formula.
+- Replaced visible `Function` with `Meaning`.
+- Replaced visible `Growth edge` with `Watch for` on placement and planet cards.
+- Kept `Gift` and `Practice` so each card still gives a strength and a usable next move.
+- Preserved deterministic interpretation logic and did not add runtime AI or external APIs.
+- Preserved Birth Chart-only scope.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that Core Self and Inner Drives cards explain body-specific meaning for the Homewood timed chart.
+
+---
+
+## Phase 15: Life Areas Interpretation Depth Polish
+
+Status date: May 19, 2026  
+Scope: Birth Chart Life Areas section
+
+### Goal
+
+Make the Whole Sign Life Areas tab explain what each house arena means, why it matters, and how to use it.
+
+### Implemented direction
+
+- Extended house data with `meaning`, `whyItMatters`, and `practice` fields.
+- Updated all 12 house arenas with grounded interpretive copy.
+- Updated Life Areas cards to show `Life area`, `Why it matters`, and `Practice question`.
+- Clarified that the sign on each house describes the style of that life arena.
+- Adjusted the house grid to give the expanded cards enough reading room.
+- Preserved Whole Sign house calculation logic and missing-time/place honesty.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that the timed Homewood Life Areas tab renders 12 useful house cards and does not overflow on mobile.
+
+---
+
+## Phase 16: Inner Dynamics Interpretation Depth Polish
+
+Status date: May 19, 2026  
+Scope: Birth Chart Inner Dynamics section
+
+### Goal
+
+Make aspect cards explain the relationship between two chart drives instead of only naming an aspect type.
+
+### Implemented direction
+
+- Added drive summaries for Sun, Moon, Ascendant, Mercury, Venus, Mars, Jupiter, and Saturn.
+- Added `firstBody`, `secondBody`, `firstDrive`, and `secondDrive` to calculated aspect data.
+- Added a visible drive-pair block to each aspect card.
+- Added `Why it matters` to aspect interpretations.
+- Reworked aspect copy so it frames aspects as relationships between drives, not isolated traits or fate statements.
+- Preserved aspect calculation logic and existing orbs.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that Inner Dynamics cards show both drives, why the aspect matters, integration guidance, and no horizontal overflow.
+
+---
+
+## Phase 17: Whole Birth Chart Scan Guide Polish
+
+Status date: May 19, 2026  
+Scope: Birth Chart section guide hierarchy across internal Birth Chart tabs
+
+### Goal
+
+Make the improved Birth Chart easier to scan across every tab by adding small guide cards that tell the reader what to notice, how to use the section, and what to keep in mind.
+
+### Implemented direction
+
+- Added a reusable local section guide pattern in `AstrologyTab`.
+- Added three scan guide cards to `Start Here`, `Chart Pattern`, `Core Self`, `Inner Drives`, `Life Areas`, `Inner Dynamics`, and `Whole Reading`.
+- Kept the existing tab labels, URL section values, section links, cards, calculations, and missing-time honesty.
+- Added minimal CSS for guide card layout and mobile stacking.
+- Updated Playwright checks so guide headings are covered without brittle paragraph matching.
+- Preserved Birth Chart-only scope.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that every internal Birth Chart section has useful guide cards, direct section links still work, and mobile width has no horizontal overflow.
+
+---
+
+## Phase 18: Birth Chart Final Copy Trim
+
+Status date: May 19, 2026  
+Scope: Birth Chart copy QA and small deterministic wording polish
+
+### Goal
+
+Trim remaining repetitive wording and catch awkward generated phrases after the Birth Chart readability passes.
+
+### Implemented direction
+
+- Reduced repeated `It matters because` phrasing in Chart Pattern dominant guide copy.
+- Kept Chart Pattern guidance focused on what the pattern means and the practice it asks for.
+- Fixed Whole Reading headline grammar so Air and Earth charts render as `An Air chart` and `An Earth chart`.
+- Added a Playwright regression check against the awkward `A air chart` phrase.
+- Preserved Birth Chart-only scope and did not change calculation behavior.
+
+### Verification target
+
+- `npm run build`
+- `npm run test:e2e`
+- Manual browser check that Chart Pattern reads less formulaic and Whole Reading headline grammar is clean.
+
+---
+
+## Phase 19: Birth Chart Release Snapshot
+
+Status date: May 19, 2026  
+Scope: Birth Chart release-state receipt
+
+### Snapshot summary
+
+The Birth Chart surface is now organized into clear internal sections with stable URL state, plain-language labels, section share links, calculation honesty, richer deterministic interpretation, and mobile-safe scan structure.
+
+### Release-ready Birth Chart surface
+
+- Internal tabs: `Start Here`, `Chart Pattern`, `Core Self`, `Inner Drives`, `Life Areas`, `Inner Dynamics`, and `Whole Reading`.
+- Stable URL keys remain based on existing section values: `overview`, `metrics`, `core`, `planets`, `houses`, `aspects`, and `synthesis`.
+- Timed/place charts show Ascendant, Whole Sign life areas, major aspects, and the expanded Whole Reading.
+- Date-only charts keep Ascendant and Life Areas gated behind exact time plus resolved place.
+- Start Here includes plain calculation honesty before the technical note.
+- Chart Pattern explains dominant element, movement, flow, and relationship patterns as interpretive context, not scores.
+- Core Self and Inner Drives use body-specific interpretation frames.
+- Life Areas explain each house as an arena, why it matters, and a practice question.
+- Inner Dynamics explain each aspect as a relationship between two drives.
+- Whole Reading acts as the integrated destination section with thesis, overview, growth path, gift, trap, inner tension, relationship mirror, grounding cue, practice, final integration, and reflection prompts.
+
+### Verification snapshot
+
+- `npm run build` passed.
+- `npm run test:e2e` passed with 18 tests.
+- Manual smoke confirmed Chart Pattern copy is less formulaic.
+- Manual smoke confirmed Homewood Whole Reading headline renders `An Air chart...`.
+- Manual smoke confirmed no desktop or 390px mobile horizontal overflow in the checked Birth Chart paths.
+
+### Scope guard
+
+- Birth Chart only.
+- No Human Design work in this release snapshot.
+- No Life Path work in this release snapshot.
+- No chart wheel.
+- No external astrology API.
+- No calculation rewrite after the tropical/geocentric correction and deterministic interpretation helpers.
+
+### Known non-blocking notes
+
+- Vite still reports the existing large chunk warning during build, but the build succeeds.
+- The broader worktree contains unrelated Daily Alignment and Moon Phase files that are outside this Birth Chart snapshot.

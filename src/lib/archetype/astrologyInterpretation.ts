@@ -11,6 +11,7 @@ export type AspectInterpretation = {
   core: string
   gift: string
   shadow: string
+  whyItMatters: string
   integrationCue: string
 }
 
@@ -42,17 +43,16 @@ export type SynthesisMetrics = {
 export type ChartSynthesis = {
   headline: string
   chartThesis: string
-  overview: string
-  dominantPattern: string
-  howYouProcessLife: string
-  strongestGifts: string
+  profoundOverview: string[]
+  mainPattern: string
+  selfActualizationPath: string
+  naturalGift: string
   overusePattern: string
+  innerTension: string
   relationshipMirror: string
-  callingSignal: string
-  emotionalRegulationCue: string
-  growthEdge: string
-  integrationPath: string
-  integrationPractice: string
+  groundingCue: string
+  practice: string
+  finalIntegration: string
   reflectionPrompts: string[]
 }
 
@@ -71,6 +71,81 @@ const bodyFunctions = {
   Mars: 'drive, pursuit, boundaries, anger, and action style',
   Jupiter: 'growth, faith, expansion, wisdom, and opportunity pattern',
   Saturn: 'structure, maturity, fear, responsibility, and long-term integrity',
+} as const
+
+const bodyInterpretationFrames = {
+  Sun: {
+    core:
+      'The Sun describes where vitality, identity, and conscious direction want to become more deliberate.',
+    gift: 'At its best, this placement gives the life-force a clear way to shine:',
+    shadow:
+      'When the Sun is unconscious, identity can become performance, defensiveness, or a narrow idea of who you are:',
+    practice:
+      'The practice is to choose expression instead of proving yourself:',
+  },
+  Moon: {
+    core:
+      'The Moon describes emotional patterning: what feels safe, familiar, soothing, and instinctively protective.',
+    gift: 'At its best, this placement gives the inner life a trustworthy language:',
+    shadow:
+      'When the Moon is unconscious, old needs can run present choices before you notice them:',
+    practice:
+      'The practice is to care for the need without letting it quietly govern everything:',
+  },
+  Ascendant: {
+    core:
+      'The Ascendant describes the first move: how you meet life, enter rooms, and instinctively orient to new experience.',
+    gift: 'At its best, this placement gives your presence a clean entry point:',
+    shadow:
+      'When the Ascendant is unconscious, the first move can become armor or habit instead of choice:',
+    practice:
+      'The practice is to notice your default entrance and make it more intentional:',
+  },
+  Mercury: {
+    core:
+      'Mercury describes how the mind gathers signals, names experience, learns, speaks, and changes perspective.',
+    gift: 'At its best, this placement gives perception a useful tool:',
+    shadow:
+      'When Mercury is unconscious, the mind can become noise, defense, or a way to avoid direct contact:',
+    practice:
+      'The practice is to make thought serve clarity:',
+  },
+  Venus: {
+    core:
+      'Venus describes value: what feels beautiful, worthwhile, attractive, connective, and worth protecting.',
+    gift: 'At its best, this placement gives affection and discernment a clear shape:',
+    shadow:
+      'When Venus is unconscious, bonding can become avoidance, approval-seeking, or attachment to comfort:',
+    practice:
+      'The practice is to let desire reveal values without handing your center away:',
+  },
+  Mars: {
+    core:
+      'Mars describes how energy becomes action: anger, pursuit, boundaries, courage, and the ability to say yes or no.',
+    gift: 'At its best, this placement gives action a clean channel:',
+    shadow:
+      'When Mars is unconscious, drive can become reactivity, collapse, resentment, or force:',
+    practice:
+      'The practice is to make action honest rather than merely urgent:',
+  },
+  Jupiter: {
+    core:
+      'Jupiter describes how the chart seeks growth, meaning, trust, perspective, and wider possibility.',
+    gift: 'At its best, this placement gives growth a generous direction:',
+    shadow:
+      'When Jupiter is unconscious, expansion can become excess, over-certainty, or skipping the actual work:',
+    practice:
+      'The practice is to test faith through lived behavior:',
+  },
+  Saturn: {
+    core:
+      'Saturn describes where maturity is built: limits, discipline, fear, responsibility, and long-term integrity.',
+    gift: 'At its best, this placement gives the life a structure that can hold weight:',
+    shadow:
+      'When Saturn is unconscious, structure can become shame, rigidity, avoidance, or fear dressed as control:',
+    practice:
+      'The practice is to build responsibility around a real value:',
+  },
 } as const
 
 const aspectTypeInterpretations = {
@@ -195,17 +270,17 @@ const fallbackInterpretation: PlacementInterpretation = {
 }
 
 export function getPlacementInterpretation(body: string, sign: string): PlacementInterpretation {
-  const bodyFunction = bodyFunctions[body as keyof typeof bodyFunctions]
+  const bodyFrame = bodyInterpretationFrames[body as keyof typeof bodyInterpretationFrames]
   const signInterpretation = signInterpretations[sign as keyof typeof signInterpretations]
 
-  if (!bodyFunction || !signInterpretation) return fallbackInterpretation
+  if (!bodyFrame || !signInterpretation) return fallbackInterpretation
 
   return {
     title: `${body} in ${sign}`,
-    core: `This placement can describe ${bodyFunction} expressing through ${signInterpretation.core}.`,
-    gift: signInterpretation.gift,
-    shadow: signInterpretation.shadow,
-    growthCue: signInterpretation.growthCue,
+    core: `${bodyFrame.core} In ${sign}, that function works through ${signInterpretation.core}. This matters because the sign shows the style of the function, not a fixed personality label.`,
+    gift: `${bodyFrame.gift} ${signInterpretation.gift}.`,
+    shadow: `${bodyFrame.shadow} ${signInterpretation.shadow}.`,
+    growthCue: `${bodyFrame.practice} ${signInterpretation.growthCue}.`,
   }
 }
 
@@ -213,25 +288,45 @@ export function getBodyFunction(body: string) {
   return bodyFunctions[body as keyof typeof bodyFunctions] || body.toLowerCase()
 }
 
+export function getBodyDriveSummary(body: string) {
+  const summaries = {
+    Sun: 'Identity, vitality, and conscious direction',
+    Moon: 'Emotional needs, memory, instinct, and inner safety',
+    Ascendant: 'First move, presence, entry style, and how life meets you',
+    Mercury: 'Mind, language, learning, perception, and signal-gathering',
+    Venus: 'Values, affection, bonding, beauty, and receptivity',
+    Mars: 'Action, anger, pursuit, boundaries, and courage',
+    Jupiter: 'Growth, trust, meaning, opportunity, and wider perspective',
+    Saturn: 'Limits, maturity, responsibility, fear, and long-term integrity',
+  } as const
+
+  return summaries[body as keyof typeof summaries] || getBodyFunction(body)
+}
+
 export function getAspectInterpretation(aspect: string, firstBody: string, secondBody: string) {
   const aspectInterpretation =
     aspectTypeInterpretations[aspect as keyof typeof aspectTypeInterpretations]
+  const firstDrive = getBodyDriveSummary(firstBody)
+  const secondDrive = getBodyDriveSummary(secondBody)
 
   if (!aspectInterpretation) {
     return {
       title: 'Chart Relationship',
-      core: `This pattern links ${getBodyFunction(firstBody)} with ${getBodyFunction(secondBody)}.`,
+      core: `This pattern links ${firstDrive.toLowerCase()} with ${secondDrive.toLowerCase()}.`,
       gift: 'The relationship becomes useful when both drives are noticed clearly.',
       shadow: 'The pattern can become confusing when one drive is allowed to explain the whole story.',
+      whyItMatters:
+        'It matters because the aspect describes a relationship inside the chart, not a single isolated trait.',
       integrationCue: 'Name both parts of the pattern before deciding what it asks from you.',
     }
   }
 
   return {
     title: aspectInterpretation.title,
-    core: `This pattern links ${getBodyFunction(firstBody)} with ${getBodyFunction(secondBody)}. ${aspectInterpretation.core}`,
+    core: `This pattern links ${firstDrive.toLowerCase()} with ${secondDrive.toLowerCase()}. ${aspectInterpretation.core}`,
     gift: aspectInterpretation.gift,
     shadow: aspectInterpretation.shadow,
+    whyItMatters: `It matters because ${firstBody} and ${secondBody} are not separate stories here. The aspect shows how ${firstBody}'s ${firstDrive.toLowerCase()} and ${secondBody}'s ${secondDrive.toLowerCase()} shape one lived pattern.`,
     integrationCue: aspectInterpretation.integrationCue,
   }
 }
@@ -257,112 +352,213 @@ function getBucketNote(metrics: SynthesisMetrics, group: keyof SynthesisMetrics,
   return metrics[group].buckets.find((bucket) => bucket.label === label)?.note || ''
 }
 
-function getAspectGrowthEdge(aspect: string) {
-  if (aspect === 'Square') {
-    return 'The growth edge is turning pressure into skill without treating friction as failure.'
-  }
-
-  if (aspect === 'Opposition') {
-    return 'The growth edge is balancing both sides of a polarity instead of outsourcing one side to other people.'
-  }
-
-  if (aspect === 'Conjunction') {
-    return 'The growth edge is separating fused drives clearly enough that each one can mature.'
-  }
-
-  if (aspect === 'Trine') {
-    return 'The growth edge is participating in natural gifts so ease becomes mastery rather than background comfort.'
-  }
-
-  if (aspect === 'Sextile') {
-    return 'The growth edge is acting on available support instead of waiting for potential to activate itself.'
-  }
-
-  return 'The growth edge is noticing the dominant pattern without letting it crowd out quieter parts of the chart.'
-}
-
-function describeElement(element: string) {
+function getElementLanguage(element: string) {
   if (element === 'Fire') {
-    return 'life tends to clarify through movement, courage, creative risk, and direct contact with desire'
+    return {
+      domain: 'action, courage, instinct, and creative force',
+      gift: 'the ability to animate what has gone dormant, begin cleanly, and bring honest desire into motion',
+      trap: 'mistaking urgency for truth, or acting so quickly that the deeper choice never gets named',
+      embodiment:
+        'pause long enough to feel the difference between impulse and chosen action, then move with a clean yes',
+    }
   }
 
   if (element === 'Earth') {
-    return 'life tends to clarify through the body, practical evidence, repetition, craft, and tangible commitments'
+    return {
+      domain: 'the body, resources, craft, reality-testing, and steady follow-through',
+      gift: 'the ability to make values tangible, protect what matters, and build trust through repeated action',
+      trap:
+        'clinging to what is familiar, or waiting for certainty so long that life cannot update you',
+      embodiment:
+        'return to what is materially true, choose one grounded step, and let repetition reveal the next layer',
+    }
   }
 
   if (element === 'Air') {
-    return 'life tends to clarify through language, pattern recognition, perspective, and honest exchange'
+    return {
+      domain: 'thinking, language, ideas, perspective, and pattern recognition',
+      gift: 'the ability to name connections quickly, translate complexity, and bring fresh perspective into the room',
+      trap:
+        'collecting signals endlessly, staying in possibility, or using analysis to avoid the body of a choice',
+      embodiment:
+        'choose the sentence that is actually true, then turn one insight into one visible action',
+    }
   }
 
   if (element === 'Water') {
-    return 'life tends to clarify through feeling, memory, intuition, attachment, and emotional truth'
+    return {
+      domain: 'feeling, memory, intuition, bonding, and emotional depth',
+      gift: 'the ability to sense what is unspoken, create emotional safety, and stay near the truth beneath the surface',
+      trap:
+        'absorbing more than belongs to you, protecting old pain as if it were present danger, or confusing intensity with guidance',
+      embodiment:
+        'give feeling a boundary, name the need underneath it, and let intuition become guidance instead of overflow',
+    }
   }
 
-  return 'the chart is not organized around one obvious temperament, so balance and context matter more than a single dominant style'
+  return {
+    domain: 'several kinds of intelligence rather than one obvious temperament',
+    gift: 'the ability to move between modes and read context before choosing a response',
+    trap: 'trying to force one simple identity onto a chart that is asking for range',
+    embodiment:
+      'ask which part of the chart is needed now: action, steadiness, perspective, or emotional truth',
+  }
 }
 
-function describeModality(modality: string) {
+function getModalityLanguage(modality: string) {
   if (modality === 'Cardinal') {
-    return 'you are likely to learn by beginning, steering, initiating, and letting motion reveal the next step'
+    return {
+      movement: 'starting energy',
+      gift: 'beginning, steering, initiating, and letting motion reveal the next step',
+      trap: 'starting too many fires before the first one has become a hearth',
+      maturity: 'initiation becomes mature when it is tied to responsibility and follow-through',
+    }
   }
 
   if (modality === 'Fixed') {
-    return 'you are likely to learn by staying with a pattern long enough for loyalty, resistance, and mastery to show themselves'
+    return {
+      movement: 'steadying energy',
+      gift: 'staying, deepening, protecting, and giving a pattern enough time to become real',
+      trap: 'holding a shape after it has stopped serving life',
+      maturity: 'steadiness becomes mature when loyalty can adapt without betraying itself',
+    }
   }
 
   if (modality === 'Mutable') {
-    return 'you are likely to learn by translating, adapting, questioning, and moving between versions of the truth'
+    return {
+      movement: 'adapting energy',
+      gift: 'translating, questioning, learning, and moving between perspectives',
+      trap: 'changing the frame so often that no single truth gets embodied',
+      maturity: 'adaptability becomes mature when it chooses a direction long enough to be changed by it',
+    }
   }
 
-  return 'you may need different modes at different times: beginning, sustaining, and adapting all have a real place in the map'
+  return {
+    movement: 'mixed movement',
+    gift: 'beginning, sustaining, and adapting as the moment requires',
+    trap: 'losing the thread by trying to honor every mode at once',
+    maturity: 'range becomes mature when context, not anxiety, chooses the mode',
+  }
+}
+
+function getAspectLanguage(aspect: string) {
+  if (aspect === 'Conjunction') {
+    return {
+      dynamic: 'merged drives',
+      synergy:
+        'two parts of the chart are so close together that they can feel like one combined instinct',
+      trap: 'one drive may speak for the whole system before the other has been named',
+      integration: 'separate the voices before acting, then let them cooperate deliberately',
+    }
+  }
+
+  if (aspect === 'Opposition') {
+    return {
+      dynamic: 'mirrored needs',
+      synergy:
+        'two valid poles are asking to be held at the same time instead of split into self versus other',
+      trap: 'one side may get projected onto relationships and treated as external pressure',
+      integration: 'ask what each side protects, then make a choice that gives both a real place',
+    }
+  }
+
+  if (aspect === 'Square') {
+    return {
+      dynamic: 'creative pressure',
+      synergy:
+        'two real drives create friction that can become competence when it is practiced honestly',
+      trap: 'pressure may get interpreted as failure instead of a demand for skill',
+      integration: 'slow the reaction and build one capacity at a time',
+    }
+  }
+
+  if (aspect === 'Trine') {
+    return {
+      dynamic: 'natural ease',
+      synergy:
+        'some parts of the chart cooperate easily and may feel obvious once they are noticed',
+      trap: 'ease can remain undeveloped when it is mistaken for something that needs no practice',
+      integration: 'use the gift on purpose so it becomes mastery rather than background comfort',
+    }
+  }
+
+  if (aspect === 'Sextile') {
+    return {
+      dynamic: 'available support',
+      synergy:
+        'some parts of the chart can help each other when you participate and make the bridge real',
+      trap: 'potential may stay potential if you wait for it to activate itself',
+      integration: 'take one practical action that lets the two drives collaborate',
+    }
+  }
+
+  return {
+    dynamic: 'subtle inner dynamics',
+    synergy:
+      'the chart can still be read through its placements while the aspect layer stays quieter',
+    trap: 'the loudest placement may be treated as the whole story',
+    integration: 'keep asking which quieter need deserves a place beside the dominant pattern',
+  }
+}
+
+function describeElement(element: string) {
+  const language = getElementLanguage(element)
+
+  return `you may understand yourself best through ${language.domain}`
+}
+
+function describeModality(modality: string) {
+  const language = getModalityLanguage(modality)
+
+  return `you are likely to learn by ${language.gift}`
 }
 
 function describePolarity(polarity: string) {
   if (polarity === 'Yang / expressive') {
-    return 'The chart may process pressure by moving outward first: speaking, acting, testing, initiating, or making contact with the world.'
+    return 'The chart may move outward first: speaking, acting, testing, initiating, or making contact with the world.'
   }
 
   if (polarity === 'Yin / receptive') {
-    return 'The chart may process pressure by moving inward first: sensing, receiving, stabilizing, remembering, or waiting for the body to register what is true.'
+    return 'The chart may move inward first: sensing, receiving, stabilizing, remembering, or waiting for the body to register what is true.'
   }
 
-  return 'The chart asks for a conversation between outward expression and inward reception instead of making either one the only reliable mode.'
+  return 'The chart asks for a conversation between outward expression and inward listening instead of making either one the only reliable mode.'
 }
 
 function describeAspectMirror(aspect: string, strongestAspect?: SynthesisAspectInput) {
   const aspectAnchor = strongestAspect
-    ? ` The tightest visible pattern is ${strongestAspect.bodies} ${strongestAspect.aspect.toLowerCase()} with a ${strongestAspect.orb.toFixed(1)} degree orb.`
+    ? ` The clearest example is ${strongestAspect.bodies} in a ${strongestAspect.aspect.toLowerCase()} pattern.`
     : ''
 
   if (aspect === 'Opposition') {
-    return `Relationship becomes a mirror for polarity: what feels external may be a part of the psyche asking for a more conscious place.${aspectAnchor}`
+    return `Relationships may mirror two-sided needs: what seems to come from outside you may also be a part of you asking for a more conscious place.${aspectAnchor}`
   }
 
   if (aspect === 'Square') {
-    return `Relationship may reveal where pressure builds quickly, especially when two valid needs compete for the same room.${aspectAnchor}`
+    return `Relationships may show where pressure builds quickly, especially when two real needs compete for the same room.${aspectAnchor}`
   }
 
   if (aspect === 'Conjunction') {
-    return `Relationship can show where fused drives are powerful but hard to separate; naming each need creates more choice.${aspectAnchor}`
+    return `Relationships may show where merged drives are powerful but hard to separate. Naming each need creates more choice.${aspectAnchor}`
   }
 
   if (aspect === 'Trine') {
-    return `Relationship may reflect natural ease and gifts that feel obvious to others before they feel fully claimed by you.${aspectAnchor}`
+    return `Relationships may reflect natural gifts that others notice before you fully claim them yourself.${aspectAnchor}`
   }
 
   if (aspect === 'Sextile') {
-    return `Relationship can reveal support that becomes real through participation, invitation, practice, and follow-through.${aspectAnchor}`
+    return `Relationships may reveal support that becomes real through participation, invitation, practice, and follow-through.${aspectAnchor}`
   }
 
-  return `Relationship is still useful here as a reality check: it shows which chart patterns become visible in contact, not just in private reflection.${aspectAnchor}`
+  return `Relationships are useful reality checks: they show which patterns become visible in contact, not only in private reflection.${aspectAnchor}`
 }
 
-function getCallingSignal(element: string, modality: string, hasAscendant: boolean) {
+function getLifeAreaContext(hasAscendant: boolean) {
   const housePhrase = hasAscendant
-    ? 'Because houses are available, the life-arena layer can help locate where this direction wants practice.'
-    : 'Because houses are waiting, this direction is best read through planet themes until exact time and place are available.'
+    ? 'Because life areas are available, this reading can place the growth pattern in concrete arenas instead of leaving it abstract.'
+    : 'Because life areas are waiting, this reading stays focused on the planets and avoids pretending to know where every theme lands.'
 
-  return `The calling signal points toward mature ${element.toLowerCase()} expression through ${modality.toLowerCase()} movement: make the dominant pattern useful, embodied, and accountable. ${housePhrase}`
+  return housePhrase
 }
 
 function getEmotionalCue(element: string, polarity: string) {
@@ -389,6 +585,11 @@ function getEmotionalCue(element: string, polarity: string) {
   return 'Regulation may come from letting the inner signal become specific before asking it to make a life decision.'
 }
 
+function getElementHeadlineLabel(element: string) {
+  if (element === 'Air' || element === 'Earth') return `An ${element}`
+  return `A ${element.toLowerCase()}`
+}
+
 export function buildChartSynthesis(
   metrics: SynthesisMetrics,
   hasAscendant: boolean,
@@ -402,36 +603,41 @@ export function buildChartSynthesis(
   const modalityNote = getBucketNote(metrics, 'modalities', modality)
   const polarityNote = getBucketNote(metrics, 'polarities', polarity)
   const aspectNote = getBucketNote(metrics, 'aspects', aspect)
-  const chartBasis = hasAscendant
-    ? 'Because the Ascendant is calculated, the reading can include houses and time-sensitive chart emphasis with more confidence.'
-    : 'Because the Ascendant is waiting, the reading stays focused on planets and keeps houses provisional.'
   const strongestAspect = aspects[0]
-  const aspectPhrase =
-    aspect === 'Waiting'
-      ? 'no repeated major aspect tone is dominant yet'
-      : `${aspect.toLowerCase()} dynamics shape how inner drives speak to each other`
+  const elementLanguage = getElementLanguage(element)
+  const modalityLanguage = getModalityLanguage(modality)
+  const aspectLanguage = getAspectLanguage(aspect)
+  const lifeAreaContext = getLifeAreaContext(hasAscendant)
+  const elementPlain = describeElement(element)
+  const movementPlain = describeModality(modality)
+  const relationshipMirror = describeAspectMirror(aspect, strongestAspect)
+  const strongestAspectPhrase = strongestAspect
+    ? ` The clearest current example is ${strongestAspect.bodies} ${strongestAspect.aspect.toLowerCase()}, so this is not just a mood; it is a repeated chart relationship asking for conscious handling.`
+    : ''
 
   return {
-    headline: `${element} ${modality} chart pattern`,
-    chartThesis: `This chart appears to grow by turning ${element.toLowerCase()} temperament into mature ${modality.toLowerCase()} action without letting ${aspectPhrase} run the whole story.`,
-    overview: `This synthesis is an integrated reading of the chart's repeated signals, not a verdict about identity. It combines temperament, movement style, polarity, aspect tone, and house availability into a practical map for self-awareness. ${chartBasis}`,
-    dominantPattern: `The strongest repeated signal combines ${element.toLowerCase()} themes (${elementNote}) with ${modality.toLowerCase()} movement (${modalityNote}). The polarity layer adds ${polarity.toLowerCase()} emphasis (${polarityNote}), while the aspect tone is ${aspect.toLowerCase()} (${aspectNote}).`,
-    howYouProcessLife: `${describePolarity(polarity)} In practice, ${describeElement(element)}, and ${describeModality(modality)}.`,
-    strongestGifts: `The gift of this pattern is a reliable channel for ${element.toLowerCase()} intelligence: ${elementNote.toLowerCase()} When it is paired with ${modality.toLowerCase()} movement, insight has a way to become behavior instead of staying abstract.`,
-    overusePattern: `The likely overuse pattern is leaning so hard on the dominant signature that quieter parts of the chart are treated as interruptions. ${element} can become less helpful when it is used automatically rather than consciously.`,
-    relationshipMirror: describeAspectMirror(aspect, strongestAspect),
-    callingSignal: getCallingSignal(element, modality, hasAscendant),
-    emotionalRegulationCue: getEmotionalCue(element, polarity),
-    growthEdge: getAspectGrowthEdge(aspect),
-    integrationPath: `Integration means letting the dominant pattern lead without letting it monopolize the chart. Start with the strongest signal, then deliberately include its opposite: body with mind, action with reflection, instinct with responsibility, and ease with practice.`,
-    integrationPractice:
-      'Choose one dominant chart theme, name how it appears in ordinary behavior, and practice one concrete response before adding more interpretation. Keep it small enough to repeat for a week.',
+    headline: `${getElementHeadlineLabel(element)} chart learning ${modalityLanguage.maturity}`,
+    chartThesis: `This chart describes ${elementLanguage.domain} trying to become a life you can actually live. Its deepest task is not to be more ${element.toLowerCase()}; it is to let ${element.toLowerCase()} intelligence mature through ${modalityLanguage.movement}, honest relationship, and embodied choice.`,
+    profoundOverview: [
+      `The strongest pattern in this chart gathers around ${element.toLowerCase()} energy: ${elementLanguage.domain}. That does not make you one thing. It shows the kind of material life keeps handing you, the language your psyche uses most often, and the doorway through which growth usually enters.`,
+      `The movement style is ${modality.toLowerCase()}. In practice, this means ${movementPlain}. The gift is ${modalityLanguage.gift}; the trap is ${modalityLanguage.trap}. Self-actualization here means the pattern becomes chosen, accountable, and useful rather than automatic.`,
+      `${describePolarity(polarity)} In the chart pattern, that flow is described as ${polarityNote.toLowerCase()} The inner-dynamics layer adds ${aspectLanguage.dynamic}: ${aspectLanguage.synergy}. ${lifeAreaContext}`,
+    ],
+    mainPattern: `The chart leans toward ${elementPlain}. In plain terms, ${elementNote.toLowerCase()} It also leans toward ${modalityLanguage.movement}: ${modalityNote.toLowerCase()} The chart does not only ask what you feel or notice; it asks how that energy moves through decisions, timing, and repetition.`,
+    selfActualizationPath: `The self-actualization path is to let ${element.toLowerCase()} intelligence serve a larger life instead of becoming a private loop. Autonomy asks: what is actually yours to choose? Competence asks: what skill must be built so the gift can hold weight? Relatedness asks: how does this pattern become more honest in contact with other people?`,
+    naturalGift: `The natural gift is ${elementLanguage.gift}. When it works well, ${modality.toLowerCase()} movement turns that gift into a living process: ${modalityLanguage.gift}.`,
+    overusePattern: `The pattern can trap itself through ${elementLanguage.trap}. It can also overuse ${modality.toLowerCase()} movement by ${modalityLanguage.trap}. The warning sign is not failure; it is repetition without awareness.`,
+    innerTension: `The inner tension is ${aspectLanguage.dynamic}. ${aspectLanguage.trap}. Integration means ${aspectLanguage.integration}.${strongestAspectPhrase}`,
+    relationshipMirror: `${relationshipMirror} ${aspectNote} Relationship is not treated here as proof of destiny; it is feedback about what becomes visible when the chart leaves private reflection and meets another person.`,
+    groundingCue: getEmotionalCue(element, polarity),
+    practice: `${elementLanguage.embodiment}. Then ask one concrete question: what would make this pattern more truthful, more skilled, and more relational today?`,
+    finalIntegration: `The whole chart does not ask you to worship the strongest trait. It asks you to integrate it. Let ${element.toLowerCase()} be the doorway, ${modality.toLowerCase()} movement be the training ground, ${aspectLanguage.dynamic} be the honesty practice, and ordinary life be where the pattern proves itself.`,
     reflectionPrompts: [
-      `Where does ${element} energy feel useful, alive, or overused right now?`,
-      `What would mature ${modality} expression look like in one current decision?`,
+      `Where does ${element.toLowerCase()} energy feel alive, and where has it become automatic?`,
+      `What would ${modalityLanguage.maturity} look like in one current decision?`,
       aspect === 'Waiting'
-        ? 'Which inner drive needs more conscious participation this week?'
-        : `Which ${aspect} pattern asks for more conscious participation this week?`,
+        ? 'Which quieter inner drive needs a place beside the dominant pattern this week?'
+        : `Which ${aspect.toLowerCase()} pattern is asking for integration instead of repetition this week?`,
     ],
   }
 }

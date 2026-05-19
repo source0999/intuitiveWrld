@@ -1,0 +1,7 @@
+{
+  "name": "Intuitive Wrld Archetype Dashboard",
+  "description": "A high-fidelity archetype exploration tool using Astrology, Human Design, and Numerology for self-actualization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
